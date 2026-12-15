@@ -1,0 +1,25 @@
+{
+  "name": "mianodoo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently -k -n WEB,API \"pnpm --dir ./web run dev\" \"pnpm --dir ./api run dev\"",
+    "dev:web": "pnpm --dir ./web run dev",
+    "dev:api": "pnpm --dir ./api run dev"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.1.2",
+      "onFail": "download"
+    }
+  },
+  "type": "module",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
