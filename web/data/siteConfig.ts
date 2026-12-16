@@ -10,9 +10,7 @@ export const siteConfig: SiteConfig = {
   address: 'Rue des Jeunes, Quartier Klémé, Djagblé, Zio1, TOGO',
   whatsapp: '22879571111',
   social: {
-    linkedin: 'https://linkedin.com/company/mianodoo',
-    facebook: 'https://facebook.com/mianodoo',
-    twitter: 'https://twitter.com/mianodoo',
+    linkedin: 'https://www.linkedin.com/in/mianodoo-consulting-b8710b451',
   },
 };
 
@@ -20,8 +18,6 @@ export const navLinks = [
   { href: '/', label: 'Accueil' },
   { href: '/a-propos', label: 'À propos' },
   { href: '/services', label: 'Services' },
-  { href: '/realisations', label: 'Réalisations' },
-  { href: '/actualites', label: 'Actualités' },
   { href: '/contact', label: 'Contact' },
 ];
 
@@ -30,7 +26,6 @@ export const footerLinks = {
     { href: '/', label: 'Accueil' },
     { href: '/services', label: 'Services' },
     { href: '/a-propos', label: 'À propos' },
-    { href: '/equipe', label: 'Équipe' },
     { href: '/contact', label: 'Contact' },
   ],
   services: [
@@ -42,7 +37,6 @@ export const footerLinks = {
   ],
   legal: [
     { href: '/mentions-legales', label: 'Mentions légales' },
-    { href: '/politique-confidentialite', label: 'Politique de confidentialité' },
     { href: '/conditions-utilisation', label: 'Conditions d\'utilisation' },
   ],
 };

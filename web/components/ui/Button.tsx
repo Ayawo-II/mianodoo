@@ -7,13 +7,13 @@ type Size = 'sm' | 'md' | 'lg';
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-primary-700 text-white shadow-sm hover:bg-primary-800 focus-visible:ring-primary-600',
+    'bg-primary-700 text-white shadow-sm hover:bg-primary-600 focus-visible:ring-primary-500',
   secondary:
-    'bg-white text-primary-800 shadow-sm ring-1 ring-slate-200 hover:bg-primary-50 focus-visible:ring-primary-600',
+    'bg-white text-primary-800 shadow-sm ring-1 ring-surface-border hover:bg-primary-50 focus-visible:ring-primary-500',
   outline:
-    'bg-transparent text-primary-800 ring-1 ring-primary-700/40 hover:bg-primary-50 focus-visible:ring-primary-600',
+    'bg-transparent text-primary-700 ring-1 ring-primary-500/70 hover:bg-primary-50 hover:text-primary-800 focus-visible:ring-primary-500',
   ghost:
-    'bg-transparent text-primary-800 hover:bg-primary-50 focus-visible:ring-primary-600',
+    'bg-transparent text-primary-700 hover:bg-primary-50 focus-visible:ring-primary-500',
 };
 
 const sizes: Record<Size, string> = {

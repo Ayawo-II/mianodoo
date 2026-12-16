@@ -1,17 +1,42 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary-50: #eff6ff;
-  --color-primary-100: #dbeafe;
-  --color-primary-200: #bfdbfe;
-  --color-primary-300: #93c5fd;
-  --color-primary-400: #60a5fa;
-  --color-primary-500: #3b82f6;
-  --color-primary-600: #1d4ed8;
-  --color-primary-700: #1e40af;
-  --color-primary-800: #1e3a8a;
-  --color-primary-900: #172554;
-  --color-navy-950: #0a1633;
+  /* Bleu principal — #00AEEE (40 %) */
+  --color-primary-50: #ecfaff;
+  --color-primary-100: #d4f3ff;
+  --color-primary-200: #aee7ff;
+  --color-primary-300: #6fd5ff;
+  --color-primary-400: #2cc1ff;
+  --color-primary-500: #00aeee;
+  --color-primary-600: #008cc2;
+  --color-primary-700: #0078a8;
+  --color-primary-800: #005b80;
+  --color-primary-900: #003e59;
+  --color-primary-950: #00273b;
+  --color-navy-950: #002336;
+
+  /* Vert d'accent — #1ACD01 (10 %) */
+  --color-accent-50: #eefeeb;
+  --color-accent-100: #d4fcd0;
+  --color-accent-200: #abf9a4;
+  --color-accent-300: #72f168;
+  --color-accent-400: #3ce030;
+  --color-accent-500: #1acd01;
+  --color-accent-600: #15a800;
+  --color-accent-700: #118200;
+  --color-accent-800: #116607;
+  --color-accent-900: #0c2907;
+
+  /* Gris anthracite — #494949 (15 %) */
+  --color-anthracite: #494949;
+  --color-anthracite-muted: #666666;
+  --color-anthracite-subtle: #767676;
+
+  /* Gris clair — #F4F7FA (5 %) & séparations associées */
+  --color-surface: #f4f7fa;
+  --color-surface-border: #dce5ee;
+  --color-surface-border-strong: #c6d4e2;
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -22,12 +47,12 @@ html {
 
 body {
   background: #ffffff;
-  color: #0f172a;
+  color: #494949;
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: #1e40af;
+  background: #00aeee;
   color: #ffffff;
 }

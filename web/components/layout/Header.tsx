@@ -49,23 +49,23 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50">
       {/* Barre supérieure */}
-      <div className="bg-primary-900 text-primary-100">
+      <div className="border-b-2 border-primary-500 bg-primary-800 text-primary-50">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 text-xs sm:px-6 sm:text-sm lg:px-8">
           <p className="hidden md:block">
             Expertise comptable · RH · Gestion de projets · Marchés publics · Tech — Togo &amp; sous-région
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <a href={`tel:${siteConfig.phone.replace(/\s/g, '')}`} className="inline-flex items-center gap-1.5 hover:text-white">
-              <Phone className="h-3.5 w-3.5" aria-hidden="true" /> {siteConfig.phone}
+              <Phone className="h-3.5 w-3.5 text-primary-300" aria-hidden="true" /> {siteConfig.phone}
             </a>
             <a href={`mailto:${siteConfig.email}`} className="inline-flex items-center gap-1.5 hover:text-white">
-              <Mail className="h-3.5 w-3.5" aria-hidden="true" /> {siteConfig.email}
+              <Mail className="h-3.5 w-3.5 text-primary-300" aria-hidden="true" /> {siteConfig.email}
             </a>
             <a
               href={whatsappLink('Bonjour MIANODOO CONSULTING, je souhaite échanger sur un besoin.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-semibold text-emerald-300 hover:text-emerald-200"
+              className="inline-flex items-center gap-1.5 font-semibold text-accent-300 hover:text-accent-200"
             >
               <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" /> WhatsApp
             </a>
@@ -76,7 +76,7 @@ export function Header() {
       {/* Navigation principale */}
       <div
         className={cn(
-          'border-b border-slate-200 bg-white/95 backdrop-blur transition-shadow',
+          'border-b border-surface-border bg-white/95 backdrop-blur transition-shadow',
           scrolled && 'shadow-md',
         )}
       >
@@ -99,8 +99,8 @@ export function Header() {
                     className={cn(
                       'inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-semibold transition-colors',
                       isActive(pathname, '/services')
-                        ? 'bg-primary-50 text-primary-800'
-                        : 'text-slate-700 hover:bg-primary-50 hover:text-primary-800',
+                        ? 'bg-primary-50 text-primary-700'
+                        : 'text-anthracite hover:bg-primary-50 hover:text-primary-700',
                     )}
                   >
                     Services
@@ -118,20 +118,20 @@ export function Header() {
                         transition={{ duration: 0.18 }}
                         className="absolute left-0 top-full w-80 pt-2"
                       >
-                        <div className="overflow-hidden rounded-2xl bg-white p-2 shadow-xl ring-1 ring-slate-200">
+                        <div className="overflow-hidden rounded-2xl bg-white p-2 shadow-xl ring-1 ring-surface-border">
                           {services.map((s) => (
                             <Link
                               key={s.slug}
                               href={`/services/${s.slug}`}
-                              className="block rounded-xl px-4 py-3 hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
+                              className="block rounded-xl px-4 py-3 hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                             >
-                              <span className="block text-sm font-semibold text-slate-900">{s.title}</span>
-                              <span className="mt-0.5 line-clamp-1 block text-xs text-slate-500">{s.shortDescription}</span>
+                              <span className="block text-sm font-semibold text-anthracite">{s.title}</span>
+                              <span className="mt-0.5 line-clamp-1 block text-xs text-anthracite-muted">{s.shortDescription}</span>
                             </Link>
                           ))}
                           <Link
                             href="/services"
-                            className="mt-1 block rounded-xl bg-primary-50 px-4 py-3 text-sm font-semibold text-primary-800 hover:bg-primary-100"
+                            className="mt-1 block rounded-xl bg-primary-50 px-4 py-3 text-sm font-semibold text-primary-700 hover:bg-primary-100"
                           >
                             Voir tous les services →
                           </Link>
@@ -148,8 +148,8 @@ export function Header() {
                   className={cn(
                     'rounded-full px-4 py-2 text-sm font-semibold transition-colors',
                     isActive(pathname, link.href)
-                      ? 'bg-primary-50 text-primary-800'
-                      : 'text-slate-700 hover:bg-primary-50 hover:text-primary-800',
+                      ? 'bg-primary-50 text-primary-700'
+                      : 'text-anthracite hover:bg-primary-50 hover:text-primary-700',
                   )}
                 >
                   {link.label}
@@ -158,7 +158,7 @@ export function Header() {
             )}
             <Link
               href="/contact"
-              className="ml-2 inline-flex items-center gap-2 rounded-full bg-primary-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-primary-800"
+              className="ml-2 inline-flex items-center gap-2 rounded-full bg-primary-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-primary-600"
             >
               Demander un devis
             </Link>
@@ -166,7 +166,7 @@ export function Header() {
 
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-primary-900 ring-1 ring-slate-200 hover:bg-primary-50 lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-anthracite ring-1 ring-surface-border hover:bg-primary-50 lg:hidden"
             aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((v) => !v)}
@@ -188,12 +188,12 @@ export function Header() {
             <nav aria-label="Navigation mobile" className="px-4 py-4 sm:px-6">
               {navLinks.map((link) =>
                 link.href === '/services' ? (
-                  <div key={link.href} className="border-b border-slate-100">
+                  <div key={link.href} className="border-b border-surface-border">
                     <button
                       type="button"
                       aria-expanded={mobileServicesOpen}
                       onClick={() => setMobileServicesOpen((v) => !v)}
-                      className="flex w-full items-center justify-between py-4 text-left text-base font-semibold text-slate-900"
+                      className="flex w-full items-center justify-between py-4 text-left text-base font-semibold text-anthracite"
                     >
                       Services
                       <ChevronDown className={cn('h-5 w-5 transition-transform', mobileServicesOpen && 'rotate-180')} aria-hidden="true" />
@@ -211,7 +211,7 @@ export function Header() {
                               Tous les services
                             </Link>
                             {services.map((s) => (
-                              <Link key={s.slug} href={`/services/${s.slug}`} className="block py-2.5 text-sm text-slate-700 hover:text-primary-800">
+                              <Link key={s.slug} href={`/services/${s.slug}`} className="block py-2.5 text-sm text-anthracite-muted hover:text-primary-700">
                                 {s.title}
                               </Link>
                             ))}
@@ -226,8 +226,8 @@ export function Header() {
                     href={link.href}
                     aria-current={isActive(pathname, link.href) ? 'page' : undefined}
                     className={cn(
-                      'block border-b border-slate-100 py-4 text-base font-semibold',
-                      isActive(pathname, link.href) ? 'text-primary-800' : 'text-slate-900',
+                      'block border-b border-surface-border py-4 text-base font-semibold',
+                      isActive(pathname, link.href) ? 'text-primary-700' : 'text-anthracite',
                     )}
                   >
                     {link.label}
@@ -237,7 +237,7 @@ export function Header() {
               <div className="mt-6 flex flex-col gap-3 pb-8">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center rounded-full bg-primary-700 px-6 py-3.5 font-semibold text-white hover:bg-primary-800"
+                  className="inline-flex items-center justify-center rounded-full bg-primary-700 px-6 py-3.5 font-semibold text-white hover:bg-primary-600"
                 >
                   Demander un devis
                 </Link>
@@ -245,11 +245,11 @@ export function Header() {
                   href={whatsappLink('Bonjour MIANODOO CONSULTING, je souhaite échanger sur un besoin.')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-600 px-6 py-3.5 font-semibold text-white hover:bg-emerald-700"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-accent-500 px-6 py-3.5 font-bold text-accent-900 hover:bg-accent-400"
                 >
                   <MessageCircle className="h-5 w-5" aria-hidden="true" /> Discuter sur WhatsApp
                 </a>
-                <p className="pt-2 text-center text-sm text-slate-500">
+                <p className="pt-2 text-center text-sm text-anthracite-muted">
                   {siteConfig.phone} · {siteConfig.email}
                 </p>
               </div>

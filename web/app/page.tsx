@@ -4,13 +4,9 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, CheckCircle2, MessageCircle, Phone } from 'lucide-react';
 import { services } from '@/data/services';
 import { advantages, approachSteps, stats } from '@/data/company';
-import { getFeaturedRealisations } from '@/data/realisations';
-import { getLatestActualites } from '@/data/actualites';
 import { siteConfig } from '@/data/siteConfig';
 import { ButtonLink } from '@/components/ui/Button';
 import { ServiceCard } from '@/components/ui/ServiceCard';
-import { ActualiteCard } from '@/components/ui/ActualiteCard';
-import { RealisationCard } from '@/components/ui/RealisationCard';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ServiceIcon } from '@/components/ui/ServiceIcon';
 import { CtaBanner } from '@/components/ui/CtaBanner';
@@ -23,32 +19,32 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  const featuredRealisations = getFeaturedRealisations(3);
-  const latestActualites = getLatestActualites(3);
-
   return (
     <>
       {/* ============ HERO ============ */}
-      <section className="relative overflow-hidden bg-primary-900">
+      <section className="relative overflow-hidden bg-gradient-to-br from-primary-900 via-primary-700 to-primary-500">
         <Image
           src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=80"
           alt=""
           fill
           priority
           sizes="100vw"
-          className="object-cover opacity-25"
+          className="object-cover opacity-20 mix-blend-luminosity"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary-950/95 via-primary-900/90 to-primary-800/70" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary-950/88 via-primary-800/80 to-primary-500/55" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-28">
           <div className="lg:col-span-7">
-            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold tracking-[0.18em] text-primary-100 uppercase ring-1 ring-white/25">
+            <p className="inline-flex items-center gap-2 rounded-full bg-white/12 px-4 py-1.5 text-xs font-bold tracking-[0.18em] text-primary-50 uppercase ring-1 ring-white/30">
+              <span className="h-2 w-2 rounded-full bg-accent-400" aria-hidden="true" />
               MIANODOO CONSULTING SARL — Togo
             </p>
             <h1 className="mt-6 text-4xl leading-[1.08] font-extrabold tracking-tight text-balance text-white sm:text-5xl lg:text-6xl">
               Votre partenaire en{' '}
-              <span className="text-primary-300">excellence gestionnaire</span>
+              <span className="text-accent-300 underline decoration-accent-500 decoration-4 underline-offset-8">
+                excellence gestionnaire
+              </span>
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-100">
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-50">
               Expertise comptable &amp; fiscale, ressources humaines, gestion de projets, marchés
               publics et solutions technologiques : des solutions sur mesure pour optimiser votre
               gestion financière, humaine et organisationnelle.
@@ -57,51 +53,51 @@ export default function HomePage() {
               <ButtonLink href="/contact" size="lg" variant="secondary">
                 Demander un devis <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </ButtonLink>
-              <ButtonLink href="/services" size="lg" className="bg-transparent text-white ring-1 ring-white/60 hover:bg-white/10">
+              <ButtonLink href="/services" size="lg" className="bg-transparent text-white ring-1 ring-white/70 hover:bg-white/15">
                 Découvrir nos services
               </ButtonLink>
               <ButtonLink
                 href={whatsappLink('Bonjour MIANODOO CONSULTING, je souhaite échanger sur un besoin.')}
                 external
                 size="lg"
-                className="bg-emerald-600 text-white hover:bg-emerald-700"
+                className="bg-accent-500 text-accent-900 hover:bg-accent-400"
               >
                 <MessageCircle className="h-5 w-5" aria-hidden="true" /> WhatsApp
               </ButtonLink>
             </div>
-            <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium text-primary-100">
+            <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium text-primary-50">
               {['Conformité OHADA & fiscale', 'Équipe pluridisciplinaire', 'Proximité au Togo'].map((item) => (
                 <li key={item} className="inline-flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-400" aria-hidden="true" /> {item}
+                  <CheckCircle2 className="h-4 w-4 text-accent-400" aria-hidden="true" /> {item}
                 </li>
               ))}
             </ul>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="hidden gap-4 sm:grid-cols-2 lg:grid">
               {services.slice(0, 4).map((s) => (
                 <Link
                   key={s.slug}
                   href={`/services/${s.slug}`}
-                  className="group rounded-2xl bg-white/10 p-5 ring-1 ring-white/20 backdrop-blur transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="group rounded-2xl bg-white/12 p-5 ring-1 ring-white/25 backdrop-blur transition hover:bg-white/22 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-primary-800 transition group-hover:bg-primary-600 group-hover:text-white">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-primary-600 transition group-hover:bg-accent-500 group-hover:text-accent-900">
                     <ServiceIcon name={s.icon} />
                   </span>
                   <span className="mt-4 block font-bold text-white">{s.title}</span>
-                  <span className="mt-1 line-clamp-2 block text-sm text-primary-100">{s.shortDescription}</span>
+                  <span className="mt-1 line-clamp-2 block text-sm text-primary-50">{s.shortDescription}</span>
                   <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-white">
-                    En savoir plus <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                    En savoir plus <ArrowUpRight className="h-4 w-4 text-accent-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                   </span>
                 </Link>
               ))}
             </div>
             <div className="mt-4 rounded-2xl bg-white p-5 shadow-lg">
-              <p className="text-xs font-bold tracking-wider text-primary-600 uppercase">Besoin urgent ?</p>
-              <p className="mt-1 font-bold text-slate-900">Échangez directement avec notre équipe</p>
+              <p className="text-xs font-bold tracking-wider text-primary-700 uppercase">Besoin urgent ?</p>
+              <p className="mt-1 font-bold text-anthracite">Échangez directement avec notre équipe</p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <a href={`tel:${siteConfig.phone.replace(/\s/g, '')}`} className="inline-flex items-center gap-2 rounded-full bg-primary-700 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-800">
+                <a href={`tel:${siteConfig.phone.replace(/\s/g, '')}`} className="inline-flex items-center gap-2 rounded-full bg-primary-700 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-600">
                   <Phone className="h-4 w-4" aria-hidden="true" /> {siteConfig.phone}
                 </a>
                 <ButtonLink href="/contact" variant="outline" size="sm">
@@ -112,11 +108,11 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="relative border-t border-white/15 bg-primary-950/60">
+        <div className="relative border-t border-white/20 bg-primary-950/50">
           <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-8 sm:px-6 lg:grid-cols-4 lg:px-8">
             {stats.map((stat) => (
               <div key={stat.label} className="text-center sm:text-left">
-                <dt className="order-2 mt-1 block text-sm text-primary-200">{stat.label}</dt>
+                <dt className="order-2 mt-1 block text-sm text-primary-100">{stat.label}</dt>
                 <dd className="text-3xl font-extrabold text-white">{stat.value}</dd>
               </div>
             ))}
@@ -130,13 +126,13 @@ export default function HomePage() {
           <Reveal>
             <div className="relative">
               <Image
-                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80"
-                alt="Équipe MIANODOO CONSULTING en réunion de travail"
+                src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80"
+                alt="Pilotage financier et gestion d’entreprise chez MIANODOO CONSULTING"
                 width={1200}
                 height={900}
                 className="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl"
               />
-              <div className="absolute -bottom-6 left-6 rounded-2xl bg-primary-700 px-6 py-4 text-white shadow-xl sm:left-10">
+              <div className="absolute -bottom-6 left-6 rounded-2xl border-l-4 border-accent-500 bg-primary-800 px-6 py-4 text-white shadow-xl sm:left-10">
                 <p className="text-2xl font-extrabold">Depuis 2025</p>
                 <p className="text-sm text-primary-100">Un cabinet togolais, une exigence internationale</p>
               </div>
@@ -155,8 +151,8 @@ export default function HomePage() {
                 'Une connaissance fine du contexte togolais et OHADA/UEMOA',
                 'Des livrables clairs, des engagements tenus, un suivi réel',
               ].map((item) => (
-                <li key={item} className="flex items-start gap-3 text-slate-700">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary-700" aria-hidden="true" />
+                <li key={item} className="flex items-start gap-3 text-anthracite">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent-600" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -165,16 +161,13 @@ export default function HomePage() {
               <ButtonLink href="/a-propos" size="lg">
                 Découvrir le cabinet <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </ButtonLink>
-              <ButtonLink href="/realisations" size="lg" variant="outline">
-                Voir nos réalisations
-              </ButtonLink>
             </div>
           </Reveal>
         </div>
       </section>
 
       {/* ============ SERVICES ============ */}
-      <section className="bg-slate-50">
+      <section className="bg-surface">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -192,19 +185,22 @@ export default function HomePage() {
             <Reveal delay={0.1}>
               <Link
                 href="/contact?service=autre"
-                className="group flex h-full min-h-[280px] flex-col items-start justify-between rounded-2xl bg-primary-900 p-7 text-white shadow-sm transition hover:bg-primary-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
+                className="group flex h-full min-h-[280px] flex-col items-start justify-between rounded-2xl bg-gradient-to-br from-primary-900 via-primary-700 to-primary-500 p-7 text-white shadow-sm transition hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
               >
                 <div>
-                  <p className="text-xs font-bold tracking-[0.2em] text-primary-300 uppercase">Un besoin spécifique ?</p>
+                  <p className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-accent-300 uppercase">
+                    <span className="h-2 w-2 rounded-full bg-accent-400" aria-hidden="true" />
+                    Un besoin spécifique ?
+                  </p>
                   <h3 className="mt-3 text-2xl font-bold text-balance">Votre enjeu ne rentre dans aucune case ?</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-primary-100">
+                  <p className="mt-3 text-sm leading-relaxed text-primary-50">
                     Décrivez-nous votre situation : nous cadrons une réponse sur mesure, éventuellement
                     en combinant plusieurs de nos pôles.
                   </p>
                 </div>
-                <span className="mt-8 inline-flex items-center gap-2 font-semibold">
+                <span className="mt-8 inline-flex items-center gap-2 font-semibold text-white">
                   Discuter avec un expert
-                  <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  <ArrowRight className="h-5 w-5 text-accent-300 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </span>
               </Link>
             </Reveal>
@@ -225,12 +221,12 @@ export default function HomePage() {
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {advantages.map((adv, i) => (
               <Reveal key={adv.id} delay={(i % 3) * 0.08}>
-                <article className="h-full rounded-2xl bg-slate-50 p-7 ring-1 ring-slate-200 transition hover:-translate-y-1 hover:bg-primary-50 hover:ring-primary-200">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-700 text-white">
+                <article className="h-full rounded-2xl bg-surface p-7 ring-1 ring-surface-border transition hover:-translate-y-1 hover:bg-primary-50 hover:ring-primary-500/50">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-500 text-white shadow-sm">
                     <ServiceIcon name={adv.icon} />
                   </span>
-                  <h3 className="mt-5 text-lg font-bold text-slate-900">{adv.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{adv.description}</p>
+                  <h3 className="mt-5 text-lg font-bold text-anthracite">{adv.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-anthracite-muted">{adv.description}</p>
                 </article>
               </Reveal>
             ))}
@@ -239,7 +235,7 @@ export default function HomePage() {
       </section>
 
       {/* ============ APPROCHE ============ */}
-      <section className="bg-primary-900">
+      <section className="border-b border-white/20 bg-gradient-to-br from-primary-900 via-primary-700 to-primary-500">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -252,10 +248,10 @@ export default function HomePage() {
           <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {approachSteps.map((step, i) => (
               <Reveal key={step.id} delay={i * 0.08}>
-                <li className="h-full rounded-2xl bg-white/8 p-7 ring-1 ring-white/15 backdrop-blur transition hover:bg-white/12">
-                  <span className="text-4xl font-extrabold text-primary-400">{step.number}</span>
+                <li className="h-full rounded-2xl bg-white/10 p-7 ring-1 ring-white/20 backdrop-blur transition hover:bg-white/15">
+                  <span className="text-4xl font-extrabold text-accent-300">{step.number}</span>
                   <h3 className="mt-4 text-lg font-bold text-white">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-primary-100">{step.description}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-primary-50">{step.description}</p>
                 </li>
               </Reveal>
             ))}
@@ -263,56 +259,6 @@ export default function HomePage() {
           <div className="mt-10 text-center">
             <ButtonLink href="/contact" size="lg" variant="secondary">
               Démarrer la première étape <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </ButtonLink>
-          </div>
-        </div>
-      </section>
-
-      {/* ============ RÉALISATIONS (aperçu) ============ */}
-      <section className="bg-slate-50">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Réalisations"
-              title="Quelques missions récentes"
-              description="Des interventions concrètes en comptabilité, paie, pilotage de projets, marchés publics et digitalisation. Clients anonymisés à ce stade — démonstration."
-            />
-          </Reveal>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredRealisations.map((r, i) => (
-              <Reveal key={r.id} delay={i * 0.08}>
-                <RealisationCard realisation={r} />
-              </Reveal>
-            ))}
-          </div>
-          <div className="mt-10 text-center">
-            <ButtonLink href="/realisations" size="lg" variant="outline">
-              Toutes nos réalisations <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </ButtonLink>
-          </div>
-        </div>
-      </section>
-
-      {/* ============ ACTUALITÉS (aperçu) ============ */}
-      <section className="bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Actualités"
-              title="Nos dernières publications"
-              description="Fiscalité, paie, marchés publics, digitalisation : des articles pratiques rédigés par nos pôles d’expertise."
-            />
-          </Reveal>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {latestActualites.map((a, i) => (
-              <Reveal key={a.slug} delay={i * 0.08}>
-                <ActualiteCard actualite={a} />
-              </Reveal>
-            ))}
-          </div>
-          <div className="mt-10 text-center">
-            <ButtonLink href="/actualites" size="lg" variant="outline">
-              Toutes les actualités <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
           </div>
         </div>

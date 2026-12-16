@@ -88,7 +88,5 @@ export interface SiteConfig {
   whatsapp: string;
   social: {
     linkedin: string;
-    facebook: string;
-    twitter: string;
   };
 }

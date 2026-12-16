@@ -57,13 +57,13 @@ export default function ContactPage() {
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {contactCards.map((card) => (
-              <article key={card.title} className="rounded-2xl bg-slate-50 p-6 ring-1 ring-slate-200">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-700 text-white">
+              <article key={card.title} className="rounded-2xl bg-surface p-6 ring-1 ring-surface-border">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-500 text-white">
                   <card.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <h2 className="mt-4 font-bold text-slate-900">{card.title}</h2>
+                <h2 className="mt-4 font-bold text-anthracite">{card.title}</h2>
                 {card.lines.map((line) => (
-                  <p key={line} className="mt-1 text-sm text-slate-600">
+                  <p key={line} className="mt-1 text-sm text-anthracite-muted">
                     {line}
                   </p>
                 ))}
@@ -80,16 +80,16 @@ export default function ContactPage() {
             href={whatsappLink('Bonjour MIANODOO CONSULTING, je souhaite échanger sur un besoin.')}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 flex flex-col items-center justify-between gap-4 rounded-2xl bg-emerald-600 px-7 py-6 text-white transition hover:bg-emerald-700 sm:flex-row"
+            className="mt-6 flex flex-col items-center justify-between gap-4 rounded-2xl bg-accent-500 px-7 py-6 text-accent-900 shadow-sm transition hover:bg-accent-400 sm:flex-row"
           >
             <span className="inline-flex items-center gap-3 text-center sm:text-left">
               <MessageCircle className="h-8 w-8 shrink-0" aria-hidden="true" />
               <span>
                 <span className="block text-lg font-bold">Réponse rapide sur WhatsApp</span>
-                <span className="block text-sm text-emerald-100">+228 79 57 11 11 — idéal pour un premier échange</span>
+                <span className="block text-sm font-medium text-accent-900/80">+228 79 57 11 11 — idéal pour un premier échange</span>
               </span>
             </span>
-            <span className="rounded-full bg-white px-5 py-2.5 text-sm font-bold text-emerald-700">
+            <span className="rounded-full bg-white px-5 py-2.5 text-sm font-bold text-accent-800 shadow-sm">
               Démarrer la conversation
             </span>
           </a>
@@ -102,26 +102,26 @@ export default function ContactPage() {
                 title="Écrivez-nous"
                 description="Comptabilité, fiscalité, RH, projets, marchés publics, technologie… ou tout autre enjeu de gestion : précisez le service concerné pour un traitement plus rapide."
               />
-              <ul className="mt-8 space-y-4 text-sm leading-relaxed text-slate-600">
-                <li className="rounded-xl bg-slate-50 px-5 py-4 ring-1 ring-slate-200">
-                  <strong className="text-slate-900">Réponse sous 1 jour ouvré</strong> pour toute
+              <ul className="mt-8 space-y-4 text-sm leading-relaxed text-anthracite-muted">
+                <li className="rounded-xl bg-surface px-5 py-4 ring-1 ring-surface-border">
+                  <strong className="text-anthracite">Réponse sous 1 jour ouvré</strong> pour toute
                   demande complète (contexte + besoin + délais).
                 </li>
-                <li className="rounded-xl bg-slate-50 px-5 py-4 ring-1 ring-slate-200">
-                  <strong className="text-slate-900">Confidentialité :</strong> vos informations ne
+                <li className="rounded-xl bg-surface px-5 py-4 ring-1 ring-surface-border">
+                  <strong className="text-anthracite">Confidentialité :</strong> vos informations ne
                   servent qu’à traiter votre demande.
                 </li>
-                <li className="rounded-xl bg-slate-50 px-5 py-4 ring-1 ring-slate-200">
-                  <strong className="text-slate-900">Démonstration :</strong> à cette étape, le
-                  formulaire n’est pas encore connecté à une messagerie — aucun message n’est
-                  réellement transmis.
+                <li className="rounded-xl bg-surface px-5 py-4 ring-1 ring-surface-border">
+                  <strong className="text-anthracite">Envoi direct :</strong> votre message est
+                  préparé avec vos coordonnées pour un envoi immédiat via votre messagerie ou
+                  WhatsApp.
                 </li>
               </ul>
             </div>
             <div className="lg:col-span-8">
               <Suspense
                 fallback={
-                  <div className="rounded-2xl bg-slate-50 p-10 text-center text-slate-500 ring-1 ring-slate-200">
+                  <div className="rounded-2xl bg-surface p-10 text-center text-anthracite-muted ring-1 ring-surface-border">
                     Chargement du formulaire…
                   </div>
                 }

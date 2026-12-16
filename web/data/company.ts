@@ -128,48 +128,47 @@ export const timeline = [
 ];
 
 /**
- * Équipe de démonstration — remplacer par les portraits et bios réels
- * (avec l’accord des personnes concernées) avant publication.
+ * Organisation par pôles du cabinet — illustrations thématiques (sans portraits).
  */
 export const team: TeamMember[] = [
   {
     id: 'direction',
     name: 'Direction du cabinet',
-    role: 'Associé fondateur — Pilotage & stratégie',
-    bio: 'Vision et coordination des 5 pôles d’expertise. Interlocuteur privilégié des dirigeants et des directions générales. (Profil de démonstration)',
+    role: 'Pilotage & stratégie',
+    bio: 'Coordination des 5 pôles d’expertise, cadrage des missions et accompagnement rapproché des dirigeants et directions générales.',
     image:
-      'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: 'comptabilite',
     name: 'Pôle Comptabilité & Fiscalité',
     role: 'Expertise comptable, audit & fiscalité',
-    bio: 'Tenue/révision comptable OHADA, comptes annuels, audit et accompagnement fiscal, des PME aux organisations structurées. (Profil de démonstration)',
+    bio: 'Tenue et révision comptable OHADA, comptes annuels, audit et accompagnement fiscal, des PME aux organisations structurées.',
     image:
-      'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: 'rh',
     name: 'Pôle Ressources Humaines',
     role: 'Paie, recrutement & développement RH',
-    bio: 'Administration du personnel, paie, recrutement, formation et conformité sociale dans le respect du droit togolais. (Profil de démonstration)',
+    bio: 'Administration du personnel, paie, recrutement, formation et conformité sociale dans le respect du droit togolais.',
     image:
-      'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: 'projets-marches',
     name: 'Pôle Projets & Marchés Publics',
     role: 'Gestion de projets, PMO & commande publique',
-    bio: 'Pilotage de programmes, cadrage et suivi-évaluation, assistance à la passation des marchés publics et sécurisation juridique. (Profil de démonstration)',
+    bio: 'Pilotage de programmes, cadrage et suivi-évaluation, assistance à la passation des marchés publics et sécurisation juridique.',
     image:
-      'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: 'tech',
     name: 'Pôle Solutions Technologiques',
     role: 'ERP/CRM, développement & digitalisation',
-    bio: 'Déploiement de logiciels de gestion, applications sur mesure, BI et cybersécurité, avec formation des utilisateurs. (Profil de démonstration)',
+    bio: 'Déploiement de logiciels de gestion, applications sur mesure, BI et cybersécurité, avec formation des utilisateurs.',
     image:
-      'https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80',
   },
 ];

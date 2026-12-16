@@ -22,16 +22,20 @@ export function SectionHeading({
     >
       <p
         className={cn(
-          'text-xs font-bold tracking-[0.22em] uppercase',
-          tone === 'dark' ? 'text-primary-600' : 'text-primary-200',
+          'inline-flex items-center gap-2 text-xs font-bold tracking-[0.22em] uppercase',
+          tone === 'dark' ? 'text-primary-700' : 'text-primary-100',
         )}
       >
+        <span
+          className={cn('h-2 w-2 rounded-full', tone === 'dark' ? 'bg-accent-500' : 'bg-accent-400')}
+          aria-hidden="true"
+        />
         {eyebrow}
       </p>
       <h2
         className={cn(
           'mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl',
-          tone === 'dark' ? 'text-slate-900' : 'text-white',
+          tone === 'dark' ? 'text-anthracite' : 'text-white',
         )}
       >
         {title}
@@ -40,7 +44,7 @@ export function SectionHeading({
         <p
           className={cn(
             'mt-4 text-base leading-relaxed sm:text-lg',
-            tone === 'dark' ? 'text-slate-600' : 'text-primary-100',
+            tone === 'dark' ? 'text-anthracite-muted' : 'text-primary-100',
           )}
         >
           {description}

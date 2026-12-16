@@ -28,7 +28,7 @@ export default function ServicesPage() {
             <a
               key={s.slug}
               href={`#${s.slug}`}
-              className="rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-white hover:text-primary-800"
+              className="rounded-full bg-white/12 px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-white hover:text-primary-700"
             >
               {s.title}
             </a>
@@ -56,24 +56,24 @@ export default function ServicesPage() {
       </section>
 
       {/* Détail alterné par pôle */}
-      <section className="bg-slate-50">
+      <section className="bg-surface">
         <div className="mx-auto max-w-7xl space-y-16 px-4 py-20 sm:px-6 lg:px-8">
           {services.map((service, index) => (
             <Reveal key={service.slug}>
               <article
                 id={service.slug}
-                className={`grid scroll-mt-36 items-center gap-10 lg:grid-cols-2 ${index % 2 === 1 ? '' : ''}`}
+                className="grid scroll-mt-36 items-center gap-10 lg:grid-cols-2"
               >
                 <div className={index % 2 === 1 ? 'lg:order-2' : ''}>
-                  <p className="text-xs font-bold tracking-[0.22em] text-primary-600 uppercase">
+                  <p className="text-xs font-bold tracking-[0.22em] text-primary-700 uppercase">
                     Pôle {String(index + 1).padStart(2, '0')}
                   </p>
-                  <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">{service.title}</h2>
-                  <p className="mt-4 leading-relaxed text-slate-600">{service.shortDescription}</p>
+                  <h2 className="mt-2 text-3xl font-bold tracking-tight text-anthracite">{service.title}</h2>
+                  <p className="mt-4 leading-relaxed text-anthracite-muted">{service.shortDescription}</p>
                   <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
                     {service.features.slice(0, 6).map((f) => (
-                      <li key={f} className="flex items-start gap-2 text-sm font-medium text-slate-700">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary-600" aria-hidden="true" />
+                      <li key={f} className="flex items-start gap-2 text-sm font-medium text-anthracite">
+                        <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent-500" aria-hidden="true" />
                         {f}
                       </li>
                     ))}
@@ -119,10 +119,10 @@ export default function ServicesPage() {
               ['04', 'Suivi & transfert', 'Revue des livrables, recommandations et montée en compétence de vos équipes.'],
             ].map(([num, title, desc], i) => (
               <Reveal key={num} delay={i * 0.08}>
-                <li className="h-full rounded-2xl bg-slate-50 p-7 ring-1 ring-slate-200">
-                  <span className="text-4xl font-extrabold text-primary-600">{num}</span>
-                  <h3 className="mt-3 text-lg font-bold text-slate-900">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{desc}</p>
+                <li className="h-full rounded-2xl bg-surface p-7 ring-1 ring-surface-border">
+                  <span className="text-4xl font-extrabold text-primary-500">{num}</span>
+                  <h3 className="mt-3 text-lg font-bold text-anthracite">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-anthracite-muted">{desc}</p>
                 </li>
               </Reveal>
             ))}

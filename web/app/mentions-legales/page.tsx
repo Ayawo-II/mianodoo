@@ -15,28 +15,24 @@ export default function MentionsLegalesPage() {
       <section className="bg-white">
         <div className="mx-auto max-w-3xl space-y-8 px-4 py-16 sm:px-6">
           <div>
-            <h2 className="text-xl font-bold text-slate-900">Éditeur du site</h2>
-            <p className="mt-2 leading-relaxed text-slate-700">
+            <h2 className="text-xl font-bold text-anthracite">Éditeur du site</h2>
+            <p className="mt-2 leading-relaxed text-anthracite">
               {siteConfig.name}<br />
               {siteConfig.address}<br />
               Tél. : {siteConfig.phone} · E-mail : {siteConfig.email}
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-slate-500">
-              Page de démonstration : les mentions définitives (immatriculation, directeur de la
-              publication, hébergeur) seront complétées avant mise en production.
-            </p>
           </div>
           <div>
-            <h2 className="text-xl font-bold text-slate-900">Propriété intellectuelle</h2>
-            <p className="mt-2 leading-relaxed text-slate-700">
+            <h2 className="text-xl font-bold text-anthracite">Propriété intellectuelle</h2>
+            <p className="mt-2 leading-relaxed text-anthracite">
               Les contenus de ce site (textes, structure, identité visuelle) sont la propriété de{' '}
               {siteConfig.name}, sauf mention contraire. Toute reproduction sans autorisation est
               interdite. Les photographies d’illustration proviennent de la banque d’images Unsplash.
             </p>
           </div>
           <div>
-            <h2 className="text-xl font-bold text-slate-900">Responsabilité</h2>
-            <p className="mt-2 leading-relaxed text-slate-700">
+            <h2 className="text-xl font-bold text-anthracite">Responsabilité</h2>
+            <p className="mt-2 leading-relaxed text-anthracite">
               Les informations publiées le sont à titre indicatif. Elles ne constituent pas un
               conseil comptable, fiscal ou juridique personnalisé. Pour toute situation concrète,
               rapprochez-vous d’un professionnel qualifié ou contactez notre cabinet.
