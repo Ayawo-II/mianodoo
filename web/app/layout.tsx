@@ -21,6 +21,11 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  icons: {
+    icon: "/images/logo.png?v=20261216",
+    shortcut: "/images/logo.png?v=20261216",
+    apple: "/images/logo.png?v=20261216",
+  },
   keywords: [
     "cabinet comptable Togo",
     "expertise comptable Lomé",
